@@ -47,7 +47,6 @@ class Enable2FaHandlerTest extends KernelTestCase
         $user = $this->userRepository->findOneBy(['email' => 'user@example.com']);
 
         static::assertNotEmpty($user->getBackupCodes());
-        // @mago-expect analysis:mixed-argument
         static::assertCount(6, $user->getBackupCodes());
     }
 }

@@ -48,9 +48,7 @@ class UpdateUserHandlerTest extends KernelTestCase
         $this->updateUser();
         $user = $this->userRepository->findOneBy(['email' => 'updated@example.com']);
 
-        // @mago-expect analysis:mixed-argument
         static::assertContains('ROLE_USER', $user->getRoles());
-        // @mago-expect analysis:mixed-argument
         static::assertNotContains('ROLE_ADMIN', $user->getRoles());
     }
 }

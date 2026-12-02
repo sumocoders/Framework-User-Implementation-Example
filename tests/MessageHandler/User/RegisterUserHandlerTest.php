@@ -84,7 +84,6 @@ class RegisterUserHandlerTest extends KernelTestCase
     {
         $this->registerUser();
         $user = $this->userRepository->findOneBy(['email' => 'user@example.com']);
-        // @mago-expect analysis:mixed-assignment
         $confirmationToken = $user->getConfirmationToken();
         if ($confirmationToken === null) {
             throw new \RuntimeException('confirmation token not found');
@@ -93,9 +92,7 @@ class RegisterUserHandlerTest extends KernelTestCase
         static::assertEmailCount(1);
         $email = $this->getMailerMessage(0);
         static::assertInstanceOf(RawMessage::class, $email);
-        // @mago-expect analysis:mixed-argument
         static::assertEmailTextBodyContains($email, $confirmationToken);
-        // @mago-expect analysis:mixed-argument
         static::assertEmailHtmlBodyContains($email, $confirmationToken);
     }
 }

@@ -76,7 +76,6 @@ class SendPasswordResetHandlerTest extends KernelTestCase
     {
         $this->sendPasswordReset();
         $user = $this->userRepository->findOneBy(['email' => 'user@example.com']);
-        // @mago-expect analysis:mixed-assignment
         $passwordResetToken = $user->getPasswordResetToken();
 
         static::assertEmailCount(1);
