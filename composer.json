@@ -15,7 +15,7 @@
         "scheb/2fa-totp": "^8.3",
         "scheb/2fa-trusted-device": "^8.3",
         "sentry/sentry-symfony": "^5.1",
-        "sumocoders/framework-core-bundle": "^17.0",
+        "sumocoders/framework-core-bundle": "^20.0",
         "symfony/apache-pack": "^1.0.1",
         "symfony/asset-mapper": "^8.2",
         "symfony/debug-bundle": "^8.2",
@@ -71,7 +71,6 @@
             "App\\Tests\\": "tests/"
         }
     },
-    "minimum-stability": "beta",
     "scripts": {
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
