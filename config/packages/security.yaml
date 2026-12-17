@@ -23,7 +23,7 @@ security:
             login_throttling:
                 max_attempts: 5
             logout:
-                path: /logout
+                path: user_logout
             remember_me:
                 secret: '%kernel.secret%'
                 lifetime: 604800 # 1 week in seconds

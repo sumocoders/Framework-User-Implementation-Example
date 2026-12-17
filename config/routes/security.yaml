@@ -1,3 +1,7 @@
 _security:
     resource: security.route_loader
     type: service
+
+user_logout:
+    path: /logout
+    methods: [POST]
