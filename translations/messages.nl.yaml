@@ -9,6 +9,9 @@ core.themes.auto: auto
 'core.themes.toggle theme': 'thema wisselen'
 core.menu.home: home
 core.menu.navigation: navigatie
+core.quick_search.placeholder: Zoeken…
+core.quick_search.no_results: 'Geen resultaten'
+core.quick_search.source.navigation: Navigatie
 core.warnings.oldBrowser: '<strong>Warning:</strong> You are using an older browser. If you want to see the site as it is intended, you may want to download a new version or a decent browser like <a href="http://www.google.com/chrome‎">Chrome</a>.'
 datagrids.actions.edit: bewerk
 datagrids.actions.show: toon
@@ -106,3 +109,23 @@ user.actions.switchback: 'terug naar eigen account'
 'Yes': 'Ja'
 'No': 'Nee'
 'Cancel': 'Annuleer'
+seo.card.title: SEO-instellingen
+seo.label.pageTitle: Paginatitel
+seo.label.metaDescription: Metabeschrijving
+seo.label.robotsIndex: Indexeren
+seo.label.robotsFollow: 'Links volgen'
+seo.label.robotsAdditional: 'Extra robots-richtlijnen'
+seo.help.pageTitle: 'De titel die zoekmachines en de browsertab tonen.'
+seo.help.metaDescription: 'De korte tekst die zoekmachines vaak onder de titel tonen in de zoekresultaten.'
+seo.help.robotsIndex: 'Bepaalt of zoekmachines deze pagina mogen opnemen in hun zoekresultaten.'
+seo.help.robotsFollow: "Bepaalt of zoekmachines de links op deze pagina mogen volgen naar andere pagina's."
+seo.help.robotsAdditional: 'Extra beperkingen. Werken los van de keuzes hierboven en zijn enkel nodig in specifieke gevallen.'
+seo.robots.heading: Robots
+seo.robots.none: 'Geen keuze'
+seo.robots.index: Index
+seo.robots.noindex: 'No index'
+seo.robots.follow: Follow
+seo.robots.nofollow: 'No follow'
+seo.robots.noarchive: 'No archive'
+seo.robots.nosnippet: 'No snippet'
+seo.robots.noimageindex: 'No image index'

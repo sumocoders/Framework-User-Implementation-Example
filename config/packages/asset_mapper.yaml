@@ -1,15 +1,11 @@
-framework:
-    asset_mapper:
-        # The paths to make available to the asset mapper.
-        paths:
-            - assets/
-            - vendor/sumocoders/framework-core-bundle/assets-public/
-            - vendor/twbs/bootstrap-icons/font/
-        missing_import_mode: strict
-        excluded_patterns:
-            - '*/assets/styles/**/_*.scss'
-
-when@prod:
-    framework:
-        asset_mapper:
-            missing_import_mode: warn
+# yaml-language-server: $schema=../schema.json
+asset_mapper:
+    excluded_patterns: ['**/assets/styles/*/_*.scss']
+    # The paths to make available to the asset mapper.
+    paths:
+        - assets/
+        - vendor/sumocoders/framework-core-bundle/assets-public/
+        - vendor/sumocoders/framework-core-bundle/assets/fonts/
+        - vendor/twbs/bootstrap-icons/font/
+    metadata_dir: '%kernel.project_dir%/var/assets'
+    minimum_release_age: 604800
