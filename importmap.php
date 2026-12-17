@@ -67,6 +67,8 @@ return [
     'sumocoders/PasswordStrengthChecker' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/password_strength_checker_controller.js'],
     'sumocoders/Popover' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/popover_controller.js'],
     'sumocoders/ScrollToTop' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/scroll_to_top_controller.js'],
+    'sumocoders/SearchModal' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/search_modal_controller.js'],
+    'sumocoders/SeoMetaForm' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/seo_meta_form_controller.js'],
     'sumocoders/SidebarCollapsable' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/sidebar_collapsable_controller.js'],
     'sumocoders/Tabs' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/tabs_controller.js'],
     'sumocoders/Theme' => ['path' => './vendor/sumocoders/framework-core-bundle/assets-public/controllers/theme_controller.js'],
