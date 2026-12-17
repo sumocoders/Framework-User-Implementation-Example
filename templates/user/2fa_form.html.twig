@@ -42,8 +42,7 @@
     </form>
     <p class="align-self-center mt-1">
         <small>
-            <a class="btn-link text-secondary"
-               href="{{ logoutPath }}">{{ 'cancel'|trans({}, 'SchebTwoFactorBundle') }}</a>
+            {{ logout_button('cancel'|trans({}, 'SchebTwoFactorBundle'), attr: {class: 'btn btn-link p-0 text-secondary'}) }}
         </small>
     </p>
 
