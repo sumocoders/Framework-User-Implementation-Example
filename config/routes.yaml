@@ -7,3 +7,7 @@ controllers:
   requirements:
     _locale: '%locales_regex%'
   trailing_slash_on_root: false
+
+root:
+  path: /
+  controller: App\Controller\RootController
