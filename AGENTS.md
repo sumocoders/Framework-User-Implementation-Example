@@ -20,6 +20,8 @@ All commands and paths in these steps assume the current working directory is th
    - No registration: skip `src/Controller/User/RegisterController.php`, `src/Message/User/RegisterUser.php`, `src/MessageHandler/User/RegisterUserHandler.php`, `templates/user/register.html.twig`.
    Apply these exclusions in every later step that copies or references the affected files/routes.
 
+   Also ask whether the user wants MCP tokens. It is opt-in: the default is no. Without it, skip `src/Security/Mcp` in step 6, skip the `mcp_api_token` migration in step 9 and skip step 10.
+
 3. Install packages: `symfony composer require 2fa scheb/2fa-backup-code scheb/2fa-totp scheb/2fa-trusted-device endroid/qr-code`
    - If `Scheb\TwoFactorBundle\SchebTwoFactorBundle::class` is missing from `config/bundles.php`, add it: `Scheb\TwoFactorBundle\SchebTwoFactorBundle::class => ['all' => true]`
 
@@ -74,9 +76,11 @@ All commands and paths in these steps assume the current working directory is th
 
 9. Determine this project's real migrations path and namespace from `config/packages/doctrine.yaml` (e.g. `migrations/` with namespace `DoctrineMigrations`, not necessarily `src/Migrations/` with namespace `Migrations`). Copy the files from `./temp/src/Migrations/` into that path, adjusting the namespace declaration in each copied migration to match. Then run: `symfony console doctrine:migrations:migrate`
 
-10. From the project root, remove the temp folder: `rm -rf ./temp`
+10. MCP tokens: follow the "MCP tokens (optional)" section of `./temp/README.md`, with the files from `./temp`.
 
-11. Run `symfony php vendor/bin/phpstan analyse`, `vendor/bin/mago lint`, `vendor/bin/mago analyse`, and the project's test suite. Fix issues surfaced by the integration, including known ones:
+11. From the project root, remove the temp folder: `rm -rf ./temp`
+
+12. Run `symfony php vendor/bin/phpstan analyse`, `vendor/bin/mago lint`, `vendor/bin/mago analyse`, and the project's test suite. Fix issues surfaced by the integration, including known ones:
     - Paginator usages missing their generic type annotation (`@var Paginator<User>` or equivalent).
     - An orphaned `RegisterType` left behind if registration was excluded in step 2.
 </steps>

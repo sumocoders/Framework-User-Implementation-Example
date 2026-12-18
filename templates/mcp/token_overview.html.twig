@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block header_title %}
+    <h1>{{ 'MCP tokens'|trans }}</h1>
+{% endblock %}
+
+{% block main %}
+    <div class="container">
+        <div class="card mb-3">
+            <div class="card-body">
+                {{ 'With a personal token you connect an AI assistant (such as Claude) to {application}. The assistant then works with your permissions.'|trans({application: applicationName}) }}
+            </div>
+        </div>
+
+        {% if plainToken %}
+            {# data-turbo-temporary keeps the token out of the Turbo page cache. #}
+            <div class="card border-success mb-3" data-turbo-temporary>
+                <div class="card-header">{{ 'Your new token'|trans }}</div>
+                <div class="card-body">
+                    <p>{{ 'Copy your token now. You cannot see it again.'|trans }}</p>
+
+                    <div class="mb-3" data-controller="clipboard"
+                         data-clipboard-success-message-value="{{ 'Copied to clipboard.'|trans }}">
+                        <label class="form-label" for="mcp-plain-token">{{ 'Token'|trans }}</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control font-monospace" id="mcp-plain-token"
+                                   value="{{ plainToken }}" readonly data-clipboard-target="source">
+                            <button type="button" class="btn btn-outline-secondary" data-action="clipboard#copy"
+                                    aria-label="{{ 'Copy token'|trans }}">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="form-label">{{ 'Configuration for the Claude desktop app'|trans }}</p>
+                    {{ include('mcp/_code_block.html.twig', {
+                        title: 'claude_desktop_config.json',
+                        code: desktopConfig,
+                    }) }}
+                    <p class="form-text mb-0">
+                        {{ 'Paste this inside the "mcpServers" block. If it already holds another server, add a comma after that server. If "mcpServers" does not exist yet, first add it inside the outer braces.'|trans }}
+                    </p>
+                </div>
+            </div>
+        {% endif %}
+
+        <div class="card mb-3">
+            <div class="card-header">{{ 'Connect'|trans }}</div>
+            <div class="card-body">
+                <ol class="mb-0">
+                    <li>{{ 'Create a token below.'|trans }}</li>
+                    <li>{{ 'Copy the configuration that appears to the claude_desktop_config.json file of the Claude desktop app (Settings > Developer > Edit config), inside "mcpServers", and save it.'|trans }}</li>
+                    <li>{{ 'Restart Claude.'|trans }}</li>
+                    <li>{{ 'Ask Claude which tools of {application} are available.'|trans({application: applicationName}) }}</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">{{ 'Create token'|trans }}</div>
+            <div class="card-body">
+                {# Turbo rejects a form response without a redirect, so this form submits without Turbo. #}
+                {{ form_start(form, {attr: {'data-turbo': 'false'}}) }}
+                {{ form_row(form.name) }}
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-key mr-2"></i>
+                    {{ 'Create token'|trans }}
+                </button>
+                {{ form_end(form) }}
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">{{ (showOwner ? 'All tokens' : 'Your tokens')|trans }}</div>
+            <div class="card-body">
+                {{ include('mcp/_token_table.html.twig') }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

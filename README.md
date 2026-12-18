@@ -72,6 +72,46 @@ Copy the `EventListener` folder from `src/` into your own project. Or adjust you
 * Copy the migrations from `src/Migrations/` into your own project.
 * Run the migrations: `symfony console doctrine:migrations:migrate`
 
+### MCP tokens (optional)
+
+Lets a user connect an MCP client, such as Claude Desktop, with a personal bearer token. A request with that token
+runs as that user, with that user's roles.
+
+1. Install the bundle: `symfony composer require symfony/mcp-bundle`.
+2. Copy `config/packages/mcp.yaml` and `config/routes/mcp.yaml`. In production, add your hostname to
+   `http.allowed_hosts`.
+3. Copy `src/*/Mcp` (including `src/Mcp` and `src/Controller/Mcp`), `templates/mcp`, `tests/*/Mcp`, and:
+   - `templates/bundles/SumoCodersFrameworkCoreBundle/usermenu.html.twig`, it adds the menu links.
+   - `assets/styles/components/_code-block.scss`, and import it in `assets/styles/style.scss`.
+4. In `config/packages/security.yaml`, add the `mcp` firewall above `main`, and the `/_mcp` rule to
+   `access_control`:
+
+   ```yaml
+           mcp:
+               pattern: ^/_mcp(/|$)
+               stateless: true
+               provider: app_user_provider
+               user_checker: App\Security\Mcp\McpUserChecker
+               entry_point: App\Security\Mcp\McpTokenAuthenticator
+               custom_authenticators: [ App\Security\Mcp\McpTokenAuthenticator ]
+   ```
+
+   ```yaml
+           - { path: '^/_mcp(/|$)', roles: ROLE_USER }
+   ```
+
+   Keep the `user_checker`: without it, the token of a disabled user keeps working.
+5. Generate a migration (`symfony console make:migration`). It creates the `mcp_api_token` table.
+6. Replace `src/Mcp/WhoAmITool.php` with your own tools.
+
+Keep `CreateMcpToken` synchronous, do not route it to an async Messenger transport: the controller needs the plain
+token that the handler returns.
+
+Users manage their tokens at `/user/mcp-tokens`. On that page an admin sees and revokes the tokens of everyone.
+Tokens have no expiry date.
+
+If your project does not use MCP, skip these steps.
+
 ### Cleanup
 
 #### Profile page

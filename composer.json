@@ -24,6 +24,7 @@
         "symfony/flex": "^2.4",
         "symfony/http-client": "^8.2",
         "symfony/mailer": "^8.2",
+        "symfony/mcp-bundle": "^0.15.0",
         "symfony/messenger": "^8.2",
         "symfony/monolog-bundle": "^4.0",
         "symfony/rate-limiter": "^8.2",

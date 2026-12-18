@@ -1,0 +1,6 @@
+{% extends '@!SumoCodersFrameworkCore/usermenu.html.twig' %}
+
+{% block user_navigation %}
+    {{ parent() }}
+    <li><a href="{{ path('user_mcp_tokens') }}" class="dropdown-item">{{ 'MCP tokens'|trans }}</a></li>
+{% endblock %}
