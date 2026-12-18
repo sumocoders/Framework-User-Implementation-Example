@@ -15,6 +15,13 @@ security:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        mcp:
+            pattern: ^/_mcp(/|$)
+            stateless: true
+            provider: app_user_provider
+            user_checker: App\Security\Mcp\McpUserChecker
+            entry_point: App\Security\Mcp\McpTokenAuthenticator
+            custom_authenticators: [ App\Security\Mcp\McpTokenAuthenticator ]
         main:
             lazy: true
             switch_user: { target_route: user_profile }
@@ -42,6 +49,7 @@ security:
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
+        - { path: '^/_mcp(/|$)', roles: ROLE_USER }
         - { route: 'login', roles: PUBLIC_ACCESS }
         - { route: 'user_ajax_password_strength', roles: PUBLIC_ACCESS }
         - { route: 'user_resend_confirmation', roles: PUBLIC_ACCESS }
