@@ -1,0 +1,10 @@
+mcp:
+    servers:
+        default:
+            # Only the tools of this application. '*' also exposes those of third-party bundles.
+            registry: 'App\Mcp\'
+
+            http:
+                path: /_mcp
+                # Only localhost is allowed by default. Add hostnames without ports for remote access.
+                # allowed_hosts: ['localhost', 'mcp.example.com']
