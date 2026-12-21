@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
@@ -12,8 +13,15 @@ security:
     firewalls:
         dev:
             # Ensure dev tools and static assets are always allowed
-            pattern: ^/(_profiler|_wdt|assets|build)/
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        mcp:
+            pattern: ^/_mcp(/|$)
+            stateless: true
+            provider: app_user_provider
+            user_checker: App\Security\Mcp\McpUserChecker
+            entry_point: App\Security\Mcp\McpTokenAuthenticator
+            custom_authenticators: [ App\Security\Mcp\McpTokenAuthenticator ]
         main:
             lazy: true
             switch_user: { target_route: user_profile }
@@ -24,7 +32,7 @@ security:
             login_throttling:
                 max_attempts: 5
             logout:
-                path: /logout
+                path: user_logout
             remember_me:
                 secret: '%kernel.secret%'
                 lifetime: 604800 # 1 week in seconds
@@ -50,6 +58,7 @@ security:
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
+        - { path: '^/_mcp(/|$)', roles: ROLE_USER }
         - { route: 'login', roles: PUBLIC_ACCESS }
         - { path: '^/login/check-azure', roles: PUBLIC_ACCESS }
         - { path: '^/login/check-sumocoders', roles: PUBLIC_ACCESS }

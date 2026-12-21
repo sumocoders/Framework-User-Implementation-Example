@@ -72,7 +72,7 @@ user_2fa: '2FA'
 'Enter the code from your authenticator app': 'Voer de code van je authenticator-app in'
 'Store these codes securely': 'Bewaar deze codes op een veilige plaats'
 'Keep these backup codes in a safe place. If you lose your device you can use one of the backup codes.': 'Bewaar deze back-upcodes op een veilige plaats. Als je je apparaat verliest, kun je een van de back-upcodes gebruiken.'
-'Warning: The backup codes will only shown once.': 'Let op: De back-upcodes worden slechts één keer getoond.'
+'The backup codes will only shown once.': 'Let op: De back-upcodes worden slechts één keer getoond.'
 '2FA enabled': '2FA ingeschakeld'
 '2FA disabled': '2FA uitgeschakeld'
 'Are you sure you want to disable 2fa?': 'Weet je zeker dat je 2FA wilt uitschakelen?'
@@ -113,3 +113,34 @@ account.mail.reset.intro: 'Je hebt gevraagd om je wachtwoord in te stellen, dat 
 account.mail.reset.button: 'Stel je wachtwoord in'
 account.mail.reset.alternative: 'Kan je de knop niet aanklikken dan kan je onderstaande link kopiëren in je browser:'
 account.mail.reset.signature: 'Veel plezier'
+
+# MCP tokens
+'MCP tokens': 'MCP-tokens'
+'Create token': 'Token aanmaken'
+'Copy your token now. You cannot see it again.': 'Kopieer je token nu. Je kan het daarna niet meer bekijken.'
+'Name': Naam
+'Created on': 'Aangemaakt op'
+'Last used': 'Laatst gebruikt'
+Never: Nooit
+'No tokens yet.': 'Nog geen tokens.'
+Revoke: Intrekken
+'Are you sure you want to revoke the token {name}?': 'Ben je zeker dat je het token {name} wil intrekken?'
+'Token successfully revoked.': 'Token ingetrokken.'
+'With a personal token you connect an AI assistant (such as Claude) to {application}. The assistant then works with your permissions.': 'Met een persoonlijk token koppel je een AI-assistent (zoals Claude) aan {application}. De assistent werkt dan met jouw rechten.'
+'Your new token': 'Je nieuwe token'
+Token: Token
+'Copy token': 'Token kopiëren'
+'Copied to clipboard.': 'Gekopieerd naar het klembord.'
+'Configuration for the Claude desktop app': 'Configuratie voor de Claude-desktopapp'
+'Paste this inside the "mcpServers" block. If it already holds another server, add a comma after that server. If "mcpServers" does not exist yet, first add it inside the outer braces.': 'Plak dit binnen het "mcpServers"-blok. Staat daar al een andere server, zet dan een komma na die server. Bestaat "mcpServers" nog niet, maak het dan eerst aan binnen de buitenste accolades.'
+Copy: Kopiëren
+Connect: Koppelen
+'Create a token below.': 'Maak hieronder een token aan.'
+'Copy the configuration that appears to the claude_desktop_config.json file of the Claude desktop app (Settings > Developer > Edit config), inside "mcpServers", and save it.': 'Kopieer de configuratie die verschijnt naar het claude_desktop_config.json bestand van de Claude desktop app (Settings > Developer > Edit config), binnen "mcpServers", en sla het op.'
+'Restart Claude.': 'Herstart Claude.'
+'Ask Claude which tools of {application} are available.': 'Vraag Claude welke tools van {application} beschikbaar zijn.'
+'All tokens': 'Alle tokens'
+'Your tokens': 'Jouw tokens'
+'The token has been created.': 'Het token werd aangemaakt.'
+'Where you use the token, for example "Claude Desktop laptop".': 'Waar je het token gebruikt, bv. "Claude Desktop laptop".'
+'For example Claude Desktop laptop': 'bv. Claude Desktop laptop'

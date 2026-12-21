@@ -59,7 +59,7 @@ for more information.
 ### Copy the code
 
 * Copy `src/*/User/*` into your own project.
-* Copy `src/Security` into your own project.
+* Copy `src/Security` into your own project, without `src/Security/Mcp` (see [MCP tokens](#mcp-tokens-optional)).
 * Copy `templates/user` into your own project.
 * Copy `tests/*/User/*` into your own project.
 
@@ -233,6 +233,48 @@ SUMOCODERS_TENANT_ID=
 ```
 
 The "Sign in with Microsoft (SumoCoders)" button appears automatically on the login page when `SUMOCODERS_CLIENT_ID` is set. Leave it empty to hide the button.
+
+### MCP tokens (optional)
+
+Lets a user connect an MCP client, such as Claude Desktop, with a personal bearer token. A request with that token
+runs as that user, with that user's roles.
+
+1. Install the bundle: `symfony composer require symfony/mcp-bundle`.
+2. Copy `config/packages/mcp.yaml` and `config/routes/mcp.yaml`. In production, add your hostname to
+   `http.allowed_hosts`.
+3. Copy `src/*/Mcp` (including `src/Mcp` and `src/Controller/Mcp`), `templates/mcp`, `tests/*/Mcp`, and:
+   - `templates/bundles/SumoCodersFrameworkCoreBundle/usermenu.html.twig`, it adds the menu links.
+   - `assets/styles/components/_code-block.scss`, and import it in `assets/styles/style.scss`.
+4. In `config/packages/security.yaml`, add the `mcp` firewall above `main`, and the `/_mcp` rule to
+   `access_control`:
+
+   ```yaml
+           mcp:
+               pattern: ^/_mcp(/|$)
+               stateless: true
+               provider: app_user_provider
+               user_checker: App\Security\Mcp\McpUserChecker
+               entry_point: App\Security\Mcp\McpTokenAuthenticator
+               custom_authenticators: [ App\Security\Mcp\McpTokenAuthenticator ]
+   ```
+
+   ```yaml
+           - { path: '^/_mcp(/|$)', roles: ROLE_USER }
+   ```
+
+   Keep the `user_checker`: without it, the token of a disabled user keeps working.
+5. Generate a migration (`symfony console make:migration`), it creates the `mcp_api_token` table. Then run it:
+   `symfony console doctrine:migrations:migrate`
+6. Replace `src/Mcp/WhoAmITool.php` with your own tools.
+
+Keep `CreateMcpToken` and `RevokeMcpToken` synchronous, do not route them to an async Messenger transport. The
+controller needs the plain token that the create handler returns. A revoked token keeps working until the message
+is handled.
+
+Users manage their tokens at `/user/mcp-tokens`. On that page an admin sees and revokes the tokens of everyone.
+Tokens have no expiry date.
+
+If your project does not use MCP, skip these steps.
 
 ### Cleanup
 

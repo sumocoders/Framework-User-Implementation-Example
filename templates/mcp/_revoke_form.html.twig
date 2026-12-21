@@ -1,0 +1,19 @@
+<div
+    {{ stimulus_controller(
+        'confirm',
+        {
+            confirmationMessage: 'Are you sure you want to revoke the token {name}?'|trans({name: token.name}),
+            cancelButtonText: 'dialogs.buttons.cancel'|trans|ucfirst,
+            confirmButtonText: 'Revoke'|trans,
+        },
+    ) }}
+>
+    <form name="revoke_mcp_token" method="post" action="{{ path('user_mcp_token_revoke', {token: token.id}) }}"
+          data-confirm-target="element">
+        <input type="hidden" name="revoke_mcp_token[_token]" value="{{ csrf_token('revoke_mcp_token') }}">
+        <button type="submit" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-trash-fill mr-2"></i>
+            {{ 'Revoke'|trans }}
+        </button>
+    </form>
+</div>
