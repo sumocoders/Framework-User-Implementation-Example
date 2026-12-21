@@ -105,8 +105,9 @@ runs as that user, with that user's roles.
    `symfony console doctrine:migrations:migrate`
 6. Replace `src/Mcp/WhoAmITool.php` with your own tools.
 
-Keep `CreateMcpToken` synchronous, do not route it to an async Messenger transport: the controller needs the plain
-token that the handler returns.
+Keep `CreateMcpToken` and `RevokeMcpToken` synchronous, do not route them to an async Messenger transport. The
+controller needs the plain token that the create handler returns. A revoked token keeps working until the message
+is handled.
 
 Users manage their tokens at `/user/mcp-tokens`. On that page an admin sees and revokes the tokens of everyone.
 Tokens have no expiry date.
