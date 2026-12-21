@@ -59,7 +59,7 @@ for more information.
 ### Copy the code
 
 * Copy `src/*/User/*` into your own project.
-* Copy `src/Security` into your own project.
+* Copy `src/Security` into your own project, without `src/Security/Mcp` (see [MCP tokens](#mcp-tokens-optional)).
 * Copy `templates/user` into your own project.
 * Copy `tests/*/User/*` into your own project.
 
@@ -101,7 +101,8 @@ runs as that user, with that user's roles.
    ```
 
    Keep the `user_checker`: without it, the token of a disabled user keeps working.
-5. Generate a migration (`symfony console make:migration`). It creates the `mcp_api_token` table.
+5. Generate a migration (`symfony console make:migration`), it creates the `mcp_api_token` table. Then run it:
+   `symfony console doctrine:migrations:migrate`
 6. Replace `src/Mcp/WhoAmITool.php` with your own tools.
 
 Keep `CreateMcpToken` synchronous, do not route it to an async Messenger transport: the controller needs the plain

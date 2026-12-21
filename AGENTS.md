@@ -20,7 +20,9 @@ All commands and paths in these steps assume the current working directory is th
    - No registration: skip `src/Controller/User/RegisterController.php`, `src/Message/User/RegisterUser.php`, `src/MessageHandler/User/RegisterUserHandler.php`, `templates/user/register.html.twig`.
    Apply these exclusions in every later step that copies or references the affected files/routes.
 
-   Also ask whether the user wants MCP tokens. It is opt-in: the default is no. Without it, skip `src/Security/Mcp` in step 6, skip the `mcp_api_token` migration in step 9 and skip step 10.
+   Also ask whether the user wants MCP tokens. It is opt-in: the default is no. Always leave MCP out of steps 5, 6 and 9: do not copy the `mcp` firewall and the `/_mcp` rule from
+   the reference `security.yaml`, `src/Security/Mcp`, or the `mcp_api_token` migration. Step 10 adds them.
+   Without MCP, skip step 10.
 
 3. Install packages: `symfony composer require 2fa scheb/2fa-backup-code scheb/2fa-totp scheb/2fa-trusted-device endroid/qr-code`
    - If `Scheb\TwoFactorBundle\SchebTwoFactorBundle::class` is missing from `config/bundles.php`, add it: `Scheb\TwoFactorBundle\SchebTwoFactorBundle::class => ['all' => true]`
