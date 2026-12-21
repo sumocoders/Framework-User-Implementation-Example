@@ -20,6 +20,11 @@ final readonly class WhoAmITool
     #[McpTool(name: 'whoami', description: 'Returns the email address of the authenticated user.')]
     public function __invoke(): string
     {
-        return (string) $this->security->getUser()?->getUserIdentifier();
+        $user = $this->security->getUser();
+        if ($user === null) {
+            throw new \LogicException('The MCP firewall must authenticate the request before a tool runs.');
+        }
+
+        return $user->getUserIdentifier();
     }
 }

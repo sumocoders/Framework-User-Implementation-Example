@@ -35,7 +35,9 @@ final class RevokeTokenController extends AbstractController
         $this->denyAccessUnlessGranted(McpTokenVoter::REVOKE, $token);
 
         // The empty form only checks the CSRF token.
-        $form = $this->formFactory->createNamed('revoke_mcp_token');
+        $form = $this->formFactory->createNamed('revoke_mcp_token', options: [
+            'csrf_token_id' => 'revoke_mcp_token',
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {

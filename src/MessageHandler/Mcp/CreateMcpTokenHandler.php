@@ -22,7 +22,7 @@ final readonly class CreateMcpTokenHandler
      */
     public function __invoke(CreateMcpToken $message): string
     {
-        // The prefix lets secret scanners recognize a leaked token.
+        // The "mcp_" prefix shows that this is an MCP token, for example when you find it in a log or in git.
         $plainToken = 'mcp_' . bin2hex(random_bytes(32));
         $createdAt = new \DateTimeImmutable();
 

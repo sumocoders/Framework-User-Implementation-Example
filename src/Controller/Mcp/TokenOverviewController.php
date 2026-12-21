@@ -71,6 +71,7 @@ final class TokenOverviewController extends AbstractController
                 : $this->tokenRepository->findForUser($user),
             'showOwner' => $isAdmin,
         ]);
+        // The page can hold the plain token, so the browser must not keep it, for example for the back button.
         $response->headers->addCacheControlDirective('no-store');
 
         return $response;
