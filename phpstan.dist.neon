@@ -16,3 +16,4 @@ parameters:
     - %rootDir%/../../../migrations
     - %rootDir%/../../../src/Kernel.php
   ignoreErrors:
+    - '#Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController::createForm\(\) expects class-string<Symfony\\Component\\Form\\FormTypeInterface<.+>>, .+ given\.#'

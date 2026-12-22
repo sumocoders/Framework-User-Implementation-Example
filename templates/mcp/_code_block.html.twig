@@ -1,0 +1,21 @@
+{# Parameters: title (file name), code #}
+<div class="code-block mb-2" data-controller="clipboard"
+     data-clipboard-success-message-value="{{ 'Copied to clipboard.'|trans }}">
+    <div class="code-block-header">
+        <span><i class="bi bi-file-earmark-code me-2"></i>{{ title }}</span>
+        <button type="button" class="btn btn-sm btn-link" data-action="clipboard#copy"
+                title="{{ 'Copy'|trans }}" aria-label="{{ 'Copy'|trans }}">
+            <i class="bi bi-clipboard"></i>
+        </button>
+    </div>
+
+    {# No whitespace between the lines: inside <pre> it would show up as empty lines. #}
+    <pre class="code-block-body"><code>
+        {%- for line in code|split('\n') -%}
+            <span class="code-block-line">{{ line }}</span>
+        {%- endfor -%}
+    </code></pre>
+
+    {# The clipboard controller copies from here, so what gets copied is exactly the code. #}
+    <textarea class="d-none" readonly data-clipboard-target="source">{{ code }}</textarea>
+</div>
